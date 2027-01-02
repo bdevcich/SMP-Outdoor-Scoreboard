@@ -59,7 +59,7 @@ Settings > Privacy & Security > Local Network.
 | `clock_config.ini` | Period and penalty lengths, in seconds |
 | `SMPScoreboardUI_2024_Original.py` | Previous version, kept as a fallback with its own `.bat` |
 | `old/SMPScoreboardUI_2023.py` | 2023 version, for reference only; it can't run from this folder |
-| `auto_saved_data.bin` | Written each time the program closes; never read back |
+| `auto_saved_data.bin` | Written each time the program closes; never read back (not in the repo) |
 | `user_saved_data.bin` | Created by the Save Scoreboard button (not in the repo) |
 | `router/` | Router settings backup and login, with restore steps |
 | `tests/` | Automated tests |
