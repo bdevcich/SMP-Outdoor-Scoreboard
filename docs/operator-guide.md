@@ -3,7 +3,7 @@
 ## Before the game
 
 1. Power on the scoreboard and router, and connect the laptop to the router.
-2. Start the program. It can take about 4 seconds to open if the scoreboard is
+2. Double-click **SMP Scoreboard** on the desktop. It can take about 4 seconds to open if the scoreboard is
    unreachable.
 3. Check the status line above the Horn button. It should read
    **Connected (M9-2 & M12-5)**.
@@ -63,6 +63,15 @@ Good to know:
 
 Edit `clock_config.ini` in TextEdit, then restart the program.
 Times are whole seconds: minutes × 60, so 12:00 is `720`.
+
+## If it won't start
+
+| Message | What to do |
+|---|---|
+| The scoreboard is already open | Look for its window, or click its icon in the Dock |
+| The scoreboard folder has moved or been deleted | Find the scoreboard folder and double-click `Install Desktop Icon.command` in it |
+| Python could not be started | Do the same. If that doesn't help, reinstall Python (see the [README](../README.md)) |
+| The scoreboard stopped because of a problem | Try once more. If it happens again, use `Launch SMP Scoreboard.command` in the scoreboard folder, and keep the log file the message names |
 
 ## If it won't connect
 

@@ -29,20 +29,37 @@ The rink laptop is a 2014 MacBook Air. Its newest possible macOS is 11 (Big Sur)
    choice for this laptop (3.12.10 was the last 3.12 release with a Mac
    installer); newer versions may need a newer macOS. No other packages are needed.
 2. **Connect the laptop** to the scoreboard router.
-3. **Start the program** in one of two ways:
-   - **Double-click** `Launch SMP Scoreboard.command`. A Terminal
-     window opens too; leave it open, as closing it stops the scoreboard. If
-     macOS blocks the file the first time, right-click it and choose Open.
-   - **PyCharm:** open the top folder of the repo and run `SMPScoreboardUI.py`.
-     The working directory must be that same folder, or the program can't find
-     `clock_config.ini` and won't start.
+3. **Put the icon on the desktop.** Double-click `Install Desktop Icon.command`.
+   You only need to do this once. If macOS blocks it, right-click it and choose Open.
+4. **Start the program** by double-clicking **SMP Scoreboard** on the desktop.
 
-If double-clicking says you don't have permission, run
-`chmod +x "Launch SMP Scoreboard.command"` in Terminal from that folder.
+Run the installer again if this folder moves or Python is reinstalled. There's no
+need to after a `git pull` or a change to the clock times.
+
+If the icon doesn't work, there are two other ways to start:
+
+- **Double-click** `Launch SMP Scoreboard.command`. A Terminal window opens too;
+  leave it open, as closing it stops the scoreboard.
+- **PyCharm:** open the top folder of the repo and run `SMPScoreboardUI.py`. The
+  working directory must be that same folder, or the program can't find
+  `clock_config.ini` and won't start.
+
+If double-clicking a `.command` file says you don't have permission, open Terminal
+in this folder and run `chmod +x *.command`.
 
 The button colors may not appear on a Mac. The buttons work the same.
 
-The launcher hasn't been tested on a Mac yet, so try it before a game.
+### Checking the icon on the MacBook
+
+The icon hasn't been tested on a Mac yet. Check these before relying on it:
+
+1. The installer finishes with "Done", and the icon looks right.
+2. Double-clicking it opens the scoreboard with no Terminal window.
+3. Double-clicking it again while the scoreboard is open doesn't open a second one.
+4. Save Scoreboard, close, reopen, then Load Scoreboard brings the game back.
+5. It connects to the real scoreboard.
+
+### Other computers
 
 **On Windows**, install Python from python.org and use `Launch SMP Scoreboard.bat`.
 On a Mac with macOS 15 or newer, also allow Terminal or PyCharm under System
@@ -53,7 +70,8 @@ Settings > Privacy & Security > Local Network.
 | Path | Purpose |
 |---|---|
 | `SMPScoreboardUI.py` | **The current program**: window, buttons, network |
-| `Launch SMP Scoreboard.command` | Mac launcher |
+| `Install Desktop Icon.command` | Puts the SMP Scoreboard icon on a Mac's desktop |
+| `Launch SMP Scoreboard.command` | Backup Mac launcher |
 | `Launch SMP Scoreboard.bat` | Windows launcher |
 | `scoreboardbackend.py` | Game rules: scores, clocks, penalties |
 | `clock_config.ini` | Period and penalty lengths, in seconds |
