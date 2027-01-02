@@ -4,3 +4,7 @@ __pycache__/
 # Saved games, written by the program on each laptop
 auto_saved_data.bin
 user_saved_data.bin
+
+# PyCharm settings, specific to each computer
+.idea/
+PyCharmHome/
