@@ -60,7 +60,7 @@ START="$CONTENTS/MacOS/scoreboard"
     printf 'PYTHON=%q\n' "$PYTHON"
     cat <<'SCRIPT'
 LOG="$HOME/Library/Logs/SMP Scoreboard.log"
-PID_FILE="${TMPDIR:-/tmp}/smp-scoreboard.pid"
+MOVED='The scoreboard folder has moved or been deleted. Open the folder and run "Install Desktop Icon" again.'
 
 popup() {
     osascript \
@@ -71,7 +71,7 @@ popup() {
 }
 
 if [ ! -f "$REPO/SMPScoreboardUI.py" ]; then
-    popup 'The scoreboard folder has moved or been deleted. Open the folder and run "Install Desktop Icon" again.'
+    popup "$MOVED"
     exit 1
 fi
 
@@ -80,27 +80,28 @@ if ! "$PYTHON" -c "import tkinter" 2>/dev/null; then
     exit 1
 fi
 
-# Two copies would compete for the scoreboard. The process id alone isn't
-# enough, as the Mac reuses them, so check what that process is running.
-if [ -f "$PID_FILE" ] &&
-    ps -ww -o command= -p "$(cat "$PID_FILE")" 2>/dev/null | grep -q "SMPScoreboardUI\.py"
-then
+# Two copies would compete for the scoreboard, however each was started.
+if pgrep -u "$(id -u)" -f '[Pp]ython[^ ]* (.*[/ ])?SMPScoreboardUI[^/ ]*\.py' >/dev/null; then
     popup "The scoreboard is already open."
     exit 0
 fi
 
-mkdir -p "$(dirname "$LOG")"
-cd "$REPO" || exit 1
-"$PYTHON" SMPScoreboardUI.py >"$LOG" 2>&1 &
-echo $! > "$PID_FILE"
-wait $!
-STATUS=$?
-rm -f "$PID_FILE"
-
-if [ "$STATUS" -ne 0 ]; then
-    popup "The scoreboard stopped because of a problem. Details are in $LOG"
+if ! cd "$REPO"; then
+    popup "$MOVED"
+    exit 1
 fi
-exit "$STATUS"
+mkdir -p "$(dirname "$LOG")"
+
+# Leave the program running and finish. While this script runs, macOS thinks the
+# app is open and ignores more clicks, so "already open" would never be shown.
+# set -m gives the program its own process group, so it isn't stopped with this.
+set -m
+(
+    if ! "$PYTHON" SMPScoreboardUI.py >"$LOG" 2>&1; then
+        popup "The scoreboard stopped because of a problem. Details are in $LOG"
+    fi
+) </dev/null >/dev/null 2>&1 &
+exit 0
 SCRIPT
 } > "$START" || exit 1
 chmod +x "$START"

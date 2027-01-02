@@ -44,6 +44,9 @@ If the icon doesn't work, there are two other ways to start:
   working directory must be that same folder, or the program can't find
   `clock_config.ini` and won't start.
 
+Close the scoreboard before starting it one of these ways. Unlike the icon, they
+don't check whether it's already open.
+
 If double-clicking a `.command` file says you don't have permission, open Terminal
 in this folder and run `chmod +x *.command`.
 
@@ -54,8 +57,10 @@ The button colors may not appear on a Mac. The buttons work the same.
 The icon hasn't been tested on a Mac yet. Check these before relying on it:
 
 1. The installer finishes with "Done", and the icon looks right.
-2. Double-clicking it opens the scoreboard with no Terminal window.
-3. Double-clicking it again while the scoreboard is open doesn't open a second one.
+2. Double-clicking it opens the scoreboard with no Terminal window, and the
+   scoreboard stays open.
+3. Double-clicking it again while the scoreboard is open shows "The scoreboard is
+   already open" and doesn't open a second one.
 4. Save Scoreboard, close, reopen, then Load Scoreboard brings the game back.
 5. It connects to the real scoreboard.
 

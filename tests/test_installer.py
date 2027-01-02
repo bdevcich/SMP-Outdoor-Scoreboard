@@ -15,6 +15,12 @@ STUB_PROGRAM = """import os
 with open("ran.txt", "a") as f:
     f.write(os.getcwd() + "\\n")
 """
+SLOW_PROGRAM = STUB_PROGRAM + """
+import time
+with open("pid.txt", "w") as f:
+    f.write(str(os.getpid()))
+time.sleep(20)
+"""
 
 
 @unittest.skipIf(os.name == "nt", "the installer is for the Mac")
@@ -30,7 +36,6 @@ class InstallerTestCase(unittest.TestCase):
         os.makedirs(os.path.join(self.temp, "tmp"))
         self.app = os.path.join(self.home, "Desktop", "SMP Scoreboard.app")
         self.log = os.path.join(self.home, "Library", "Logs", "SMP Scoreboard.log")
-        self.pid_file = os.path.join(self.temp, "tmp", "smp-scoreboard.pid")
         self.popup_file = os.path.join(self.temp, "popups.txt")
 
         self.make_tool("osascript", 'printf "%s\\n" "$@" >> "$POPUPS"')
@@ -93,35 +98,76 @@ class InstallerTestCase(unittest.TestCase):
     def runs(self):
         return self.read(os.path.join(self.repo, "ran.txt")).splitlines()
 
+    def wait_for(self, condition):
+        deadline = time.time() + 10
+        while not condition():
+            self.assertLess(time.time(), deadline, "timed out")
+            time.sleep(0.05)
+
+    def program_pid(self):
+        pid_file = os.path.join(self.repo, "pid.txt")
+        self.wait_for(lambda: self.read(pid_file))
+        return int(self.read(pid_file))
+
+    def stop_program(self):
+        os.kill(self.program_pid(), 15)
+        self.wait_for(lambda: "stopped because" in self.popups())
+
     # Starting
 
     def test_icon_starts_program_from_repo_folder(self):
         self.installed()
         result = self.click()
         self.assertEqual(result.returncode, 0, result.stdout)
+        self.wait_for(self.runs)
         self.assertEqual(self.runs(), [self.repo])
         self.assertEqual(self.popups(), "")
 
-    def test_second_click_does_not_open_second_copy(self):
-        self.set_program(STUB_PROGRAM + "import time\ntime.sleep(20)\n")
+    def test_click_returns_while_program_keeps_running(self):
+        # macOS only passes on a second click once the first has finished.
+        self.set_program(SLOW_PROGRAM)
         self.installed()
-        first = subprocess.Popen(["/bin/bash", self.start_script], env=self.env, cwd="/")
-        self.addCleanup(first.wait)
-        self.addCleanup(lambda: os.kill(int(self.read(self.pid_file)), 15))
-        deadline = time.time() + 10
-        while not self.runs() and time.time() < deadline:
-            time.sleep(0.05)
-        second = self.click()
-        self.assertEqual(second.returncode, 0)
+        self.addCleanup(self.stop_program)
+        self.assertEqual(self.click().returncode, 0)
+        self.wait_for(self.runs)
+        os.kill(self.program_pid(), 0)  # raises if it isn't running
+
+    def test_second_click_does_not_open_second_copy(self):
+        self.set_program(SLOW_PROGRAM)
+        self.installed()
+        self.addCleanup(self.stop_program)
+        self.click()
+        self.wait_for(self.runs)
+        self.click()
         self.assertIn("The scoreboard is already open.", self.popups())
         self.assertEqual(len(self.runs()), 1)
 
-    def test_stale_marker_is_ignored(self):
+    def test_notices_a_copy_started_another_way(self):
         self.installed()
-        with open(self.pid_file, "w") as f:
-            f.write(str(os.getpid()))
-        self.assertEqual(self.click().returncode, 0)
-        self.assertEqual(len(self.runs()), 1)
+        for name in ("SMPScoreboardUI.py", "SMPScoreboardUI_2024_Original.py"):
+            with self.subTest(name):
+                open(self.popup_file, "w").close()
+                elsewhere = os.path.join(self.temp, name)
+                with open(elsewhere, "w") as f:
+                    f.write("import time\ntime.sleep(20)\n")
+                other = subprocess.Popen([sys.executable, elsewhere])
+                try:
+                    self.click()
+                    self.assertIn("The scoreboard is already open.", self.popups())
+                    self.assertEqual(self.runs(), [])
+                finally:
+                    other.kill()
+                    other.wait()
+
+    def test_editing_the_program_does_not_count_as_running(self):
+        self.installed()
+        editor = subprocess.Popen(
+            ["/bin/bash", "-c", "sleep 20; :", "editor", "SMPScoreboardUI.py"])
+        self.addCleanup(editor.wait)
+        self.addCleanup(editor.kill)
+        self.click()
+        self.wait_for(self.runs)
+        self.assertEqual(self.popups(), "")
 
     # Problems starting
 
@@ -137,10 +183,19 @@ class InstallerTestCase(unittest.TestCase):
         self.assertNotEqual(self.click().returncode, 0)
         self.assertIn("Python could not be started", self.popups())
 
+    def test_folder_that_cannot_be_opened(self):
+        self.installed()
+        os.rename(self.repo, self.repo + " real")
+        os.symlink(self.repo + " real", self.repo)
+        self.make_tool("python3", 'rm -f "$LINK"; exit 0')
+        self.assertNotEqual(self.run_script(self.start_script, LINK=self.repo).returncode, 0)
+        self.assertIn("has moved or been deleted", self.popups())
+
     def test_program_failure_points_to_log(self):
         self.set_program('raise RuntimeError("boom")\n')
         self.installed()
-        self.assertNotEqual(self.click().returncode, 0)
+        self.click()
+        self.wait_for(self.popups)
         self.assertIn(self.log, self.popups())
         self.assertIn("boom", self.read(self.log))
 
