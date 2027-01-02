@@ -17,6 +17,7 @@ internet connection is needed.
 
 - [Operator guide](docs/operator-guide.md): running a game, and what to do when it won't connect
 - [Technical reference](docs/technical.md): how the code works and what is sent to the scoreboard
+- [Router](router/README.md): restoring its settings, and what not to change
 - [Known issues](docs/known-issues.md): bugs found while writing these docs; none are fixed yet
 
 ## Setup
@@ -29,11 +30,11 @@ The rink laptop is a 2014 MacBook Air. Its newest possible macOS is 11 (Big Sur)
    installer); newer versions may need a newer macOS. No other packages are needed.
 2. **Connect the laptop** to the scoreboard router.
 3. **Start the program** in one of two ways:
-   - **Double-click** `SMPScoreboardUI/Launch SMP Scoreboard.command`. A Terminal
+   - **Double-click** `Launch SMP Scoreboard.command`. A Terminal
      window opens too; leave it open, as closing it stops the scoreboard. If
      macOS blocks the file the first time, right-click it and choose Open.
-   - **PyCharm:** open the `SMPScoreboardUI` folder and run `SMPScoreboardUI.py`.
-     The working directory must be `SMPScoreboardUI`, or the program can't find
+   - **PyCharm:** open the top folder of the repo and run `SMPScoreboardUI.py`.
+     The working directory must be that same folder, or the program can't find
      `clock_config.ini` and won't start.
 
 If double-clicking says you don't have permission, run
@@ -44,7 +45,6 @@ The button colors may not appear on a Mac. The buttons work the same.
 The launcher hasn't been tested on a Mac yet, so try it before a game.
 
 **On Windows**, install Python from python.org and use `Launch SMP Scoreboard.bat`.
-The folder path is written inside that file, so edit it to match the computer.
 On a Mac with macOS 15 or newer, also allow Terminal or PyCharm under System
 Settings > Privacy & Security > Local Network.
 
@@ -52,16 +52,16 @@ Settings > Privacy & Security > Local Network.
 
 | Path | Purpose |
 |---|---|
-| `SMPScoreboardUI/SMPScoreboardUI.py` | **The current program**: window, buttons, network |
-| `SMPScoreboardUI/Launch SMP Scoreboard.command` | Mac launcher |
-| `SMPScoreboardUI/scoreboardbackend.py` | Game rules: scores, clocks, penalties |
-| `SMPScoreboardUI/clock_config.ini` | Period and penalty lengths, in seconds |
-| `SMPScoreboardUI/SMPScoreboardUI_2024_Original.py` | Previous version, kept as a fallback with its own `.bat` |
-| `SMPScoreboardUI/SMPScoreboardUI_2023.py` | Older version; won't open unless both controllers are reachable |
-| `SMPScoreboardUI/auto_saved_data.bin` | Written each time the program closes; never read back |
-| `SMPScoreboardUI/user_saved_data.bin` | Created by the Save Scoreboard button (not in the repo) |
-| `NETGEAR_R7000_SMP_SB.cfg` | Router settings backup, restorable from the router's admin page |
-| `RouterAdmin.txt` | Router login |
+| `SMPScoreboardUI.py` | **The current program**: window, buttons, network |
+| `Launch SMP Scoreboard.command` | Mac launcher |
+| `Launch SMP Scoreboard.bat` | Windows launcher |
+| `scoreboardbackend.py` | Game rules: scores, clocks, penalties |
+| `clock_config.ini` | Period and penalty lengths, in seconds |
+| `SMPScoreboardUI_2024_Original.py` | Previous version, kept as a fallback with its own `.bat` |
+| `old/SMPScoreboardUI_2023.py` | 2023 version, for reference only; it can't run from this folder |
+| `auto_saved_data.bin` | Written each time the program closes; never read back |
+| `user_saved_data.bin` | Created by the Save Scoreboard button (not in the repo) |
+| `router/` | Router settings backup and login, with restore steps |
 | `tests/` | Automated tests |
 
 The software running on the two controllers is **not in this repo**. If anyone

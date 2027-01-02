@@ -1,9 +1,9 @@
 # Known issues
 
 Found by reading and testing `SMPScoreboardUI.py` and `scoreboardbackend.py`.
-**Nothing here has been fixed**, and nothing has been checked on the real
+**None of the program's bugs have been fixed**, and nothing has been checked on the real
 scoreboard. Issues 1-8 were reproduced in software: 5 by hand, the others with
-automated tests. Issues 9-11 come from reading the files.
+automated tests. Issues 9-10 come from reading the files.
 
 ## Affects games
 
@@ -48,16 +48,10 @@ matters only for custom times, as the Misconduct button is hidden.
 
 ## Setup and security
 
-**9. The router login is in the repo**, in `RouterAdmin.txt`, and the router backup
-probably contains the Wi-Fi password too. If the repo is or ever was public, change
-both passwords. Deleting the files doesn't remove them from git history.
+**9. The router login and settings backup are in a public repo.** This is
+deliberate: losing them is the bigger worry. Don't use those passwords anywhere
+else, and read [the router notes](../router/README.md) before changing any.
 
-**10. The Windows shortcuts point at specific laptops.** They don't matter on the
-rink's Mac, which uses the `.command` launcher. Both `.bat` files and both `.lnk`
-shortcuts contain full paths to a particular user's folders, and the Quick Time
-Settings shortcut points at a different user's than the others. They break if the
-folder moves. In the `.bat` files, `py "%~dp0SMPScoreboardUI.py"` would work anywhere.
-
-**11. Auto-save is never loaded.** The loading code is commented out, so after a
+**10. Auto-save is never loaded.** The loading code is commented out, so after a
 crash or restart the game must be re-entered unless Save Scoreboard was used. A
 crash doesn't write the auto-save either; only a normal close does.

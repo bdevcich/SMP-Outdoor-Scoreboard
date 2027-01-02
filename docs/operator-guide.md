@@ -61,7 +61,7 @@ Good to know:
 
 ## Changing period and penalty lengths
 
-Edit `SMPScoreboardUI/clock_config.ini` in TextEdit, then restart the program.
+Edit `clock_config.ini` in TextEdit, then restart the program.
 Times are whole seconds: minutes × 60, so 12:00 is `720`.
 
 ## If it won't connect
@@ -75,8 +75,9 @@ Times are whole seconds: minutes × 60, so 12:00 is `720`.
    - One replies: suspect the other controller or its connection.
    - Both reply: close any other copy of the program, then restart the scoreboard
      and this program.
-5. If the router was reset or replaced, restore `NETGEAR_R7000_SMP_SB.cfg` from
-   its admin page. The controllers must be at the two addresses above.
+5. If the router was reset or replaced, follow the
+   [router instructions](../router/README.md). The controllers must be at the two
+   addresses above.
 
 If the connection drops mid-game, keep going: the window still keeps score and
 time, and the scoreboard catches up after reconnecting.

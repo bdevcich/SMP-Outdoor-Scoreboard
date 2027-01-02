@@ -3,7 +3,7 @@ import configparser
 import os
 import unittest
 
-from support import APP_DIR, BackendTestCase, sbe
+from support import REPO, BackendTestCase, sbe
 
 
 class TestStartup(BackendTestCase):
@@ -21,7 +21,7 @@ class TestStartup(BackendTestCase):
 
     def test_shipped_config_is_usable(self):
         config = configparser.ConfigParser()
-        config.read(os.path.join(APP_DIR, "clock_config.ini"))
+        config.read(os.path.join(REPO, "clock_config.ini"))
         for key in ("MAIN_CLOCK_WARM_UP", "MAIN_CLOCK_PERIOD",
                     "MAIN_CLOCK_INTERMISSION", "MAIN_CLOCK_OVERTIME",
                     "PENALTY_CLOCK_MINOR", "PENALTY_CLOCK_MAJOR",

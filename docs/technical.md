@@ -122,5 +122,6 @@ Clock minutes tens uses only four bits: `1` = 60, `2` = D0, `3` = 70, all on = F
   the scoreboard. The Game Misconduct and Clear Penalty Clocks buttons are hidden
   (their `.grid()` lines are commented out).
 
-All three share `scoreboardbackend.py` and `clock_config.ini`, so changes to
-those also affect the fallback version.
+The current and 2024 versions share `scoreboardbackend.py` and `clock_config.ini`,
+so changes to those also affect the fallback. The 2023 version is in `old/` for
+reference and needs those files beside it to run.

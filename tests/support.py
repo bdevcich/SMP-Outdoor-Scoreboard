@@ -15,8 +15,7 @@ from unittest import mock
 sys.dont_write_bytecode = True  # keep the app folder free of new .pyc files
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_DIR = os.path.join(REPO, "SMPScoreboardUI")
-sys.path.insert(0, APP_DIR)
+sys.path.insert(0, REPO)
 
 import scoreboardbackend as sbe  # noqa: E402
 import SMPScoreboardUI as ui  # noqa: E402
