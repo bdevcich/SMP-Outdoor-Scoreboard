@@ -54,8 +54,8 @@ Good to know:
 - **Save Scoreboard / Load Scoreboard** store and restore one game. Each save
   replaces the last. Load does nothing if nothing has been saved.
 - **Light Up Scoreboard** turns on every light to check for dead ones. The clock
-  must be stopped. **Restart the program afterwards**, or the hundreds lights
-  stay on beside both scores.
+  must be stopped. The display goes back to normal at the next change, such as
+  pressing + or − or starting the clock.
 - **Reconnect Scoreboard** retries whichever connection is lost. The window may
   freeze for up to 4 seconds. The status updates at the next change or clock tick.
 

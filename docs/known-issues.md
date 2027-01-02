@@ -3,16 +3,10 @@
 Found by reading and testing `SMPScoreboardUI.py` and `scoreboardbackend.py`.
 **None of the program's bugs have been fixed**, and nothing has been checked on the real
 scoreboard. Issues 1-8 were reproduced in software: 5 by hand, the others with
-automated tests. Issues 9-10 come from reading the files.
+automated tests. Issues 9-10 come from reading the files. The tests refer to these
+numbers, so they stay the same when an issue moves.
 
 ## Affects games
-
-**1. Hundreds lights stick on.** The hundreds byte is never cleared. After Light
-Up Scoreboard, or after a score drops back below 100, the hundreds lights stay on
-until the program restarts. With the guest score at 100 or more, the byte also
-grows by 1 on every update, lighting wrong segments and eventually causing an
-error that stops updates to the scoreboard.
-*Fix:* set `data_m9_2[1] = 0` before building the scores.
 
 **2. The window may not close if the connection was just lost.** The "blank the
 scoreboard" step on closing fails, so auto-save and closing never happen.
@@ -35,6 +29,14 @@ start and stop the clock even while editing the time.
 *Fix:* ignore those shortcuts when the time box has focus.
 
 ## Minor
+
+**1. Hundreds lights stick on.** Probably invisible: the scoreboard is not believed
+to have a hundreds digit. To check, press Light Up Scoreboard and look for a "1" in
+front of either score. The program never clears the hundreds byte, so it stays set
+after Light Up Scoreboard, or after a score drops back below 100, until the program
+restarts. With the guest score at 100 or more, it also grows by 1 on every update and
+after about 255 updates causes an error that stops updates to the scoreboard.
+*Fix:* set `data_m9_2[1] = 0` before building the scores.
 
 **6. Closing leaves the scoreboard lit if only one controller is connected.** It
 is only blanked when both are.

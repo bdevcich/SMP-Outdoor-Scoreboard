@@ -62,7 +62,7 @@ are ESP32 terms, so the controllers are probably ESP32 boards *(inferred)*.
 | Byte | Content | Encoding |
 |---|---|---|
 | 0 | Home score, tens | Reversed |
-| 1 | Hundreds: bit 7 home, bit 0 guest | Bits |
+| 1 | Hundreds: bit 7 home, bit 0 guest (the scoreboard probably lacks these) | Bits |
 | 2 | Guest score, tens | Standard |
 | 3 | Unused | |
 | 4 | Guest score, ones | Standard |
